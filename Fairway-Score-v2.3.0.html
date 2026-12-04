@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="fr" class=""><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#17402c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fairway Score">
+<link id="pwa-manifest" rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Fairway%20Score%22%2C%22short_name%22%3A%22Fairway%22%2C%22description%22%3A%22Cartes%20de%20score%20de%20golf%20et%20statistiques%20hors-ligne%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f2f5f1%22%2C%22theme_color%22%3A%22%2317402c%22%2C%22orientation%22%3A%22any%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Bcharset%3Dutf-8%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520512%2520512%2522%253E%253Crect%2520width%253D%2522512%2522%2520height%253D%2522512%2522%2520rx%253D%2522112%2522%2520fill%253D%2522%252317402c%2522%252F%253E%253Ccircle%2520cx%253D%2522256%2522%2520cy%253D%2522360%2522%2520r%253D%252236%2522%2520fill%253D%2522%2523fff%2522%252F%253E%253Cpath%2520d%253D%2522M180%2520365V110l185%252065-185%252065%2522%2520fill%253D%2522%25234cb97c%2522%2520stroke%253D%2522%2523fff%2522%2520stroke-width%253D%252224%2522%2520stroke-linecap%253D%2522round%2522%2520stroke-linejoin%253D%2522round%2522%252F%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+<link id="pwa-icon" rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%2317402c%22%2F%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22360%22%20r%3D%2236%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M180%20365V110l185%2065-185%2065%22%20fill%3D%22%234cb97c%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<title>Fairway Score</title>
+<style>
+:root{--bg:#f2f5f1;--card:#fff;--ink:#17261e;--mut:#5d6f64;--line:#dbe3dc;--g:#1f6b44;--gs:#e3efe7;--red:#c23b2e;--gold:#b8860b;--cell:#f4f7f3;--hd:#17402c;--on:#fff;--sh:0 1px 3px rgba(23,38,30,.08)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1712;--card:#16231b;--ink:#e8f0ea;--mut:#9bb0a2;--line:#27372c;--g:#4cb97c;--gs:#1d3427;--red:#ef7566;--gold:#e0b84a;--cell:#1b2b21;--hd:#0b2016;--on:#08140d;--sh:none}}
+:root[data-theme=dark]{--bg:#0e1712;--card:#16231b;--ink:#e8f0ea;--mut:#9bb0a2;--line:#27372c;--g:#4cb97c;--gs:#1d3427;--red:#ef7566;--gold:#e0b84a;--cell:#1b2b21;--hd:#0b2016;--on:#08140d;--sh:none}
+html{font-size:16px;-webkit-text-size-adjust:100%}html.large{font-size:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(4.6rem + env(safe-area-inset-bottom))}
+.hidden{display:none!important}
+.top{background:var(--hd);color:#fff;padding:calc(.8rem + env(safe-area-inset-top)) 1rem .8rem;display:flex;justify-content:space-between;align-items:center}
+.top .icon{color:#fff;position:relative;padding:.55rem}.top .ic{width:1.5rem;height:1.5rem}.pdot{position:absolute;top:.35rem;right:.35rem;width:.6rem;height:.6rem;border-radius:50%;background:#ff6b5a;border:2px solid var(--hd)}
+.top b{font-size:1.15rem;letter-spacing:-.01em}.top small{display:block;opacity:.7;font-size:.75rem}
+.top-r{display:flex;align-items:center;gap:.35rem}
+.net-pill{font-size:.68rem;font-weight:700;padding:.2rem .55rem;border-radius:99px;background:rgba(255,255,255,.14);color:#d7efe0;display:inline-flex;align-items:center;gap:.35rem;white-space:nowrap}
+.net-pill i{width:.45rem;height:.45rem;border-radius:50%;background:#4cb97c;display:inline-block}
+.net-pill.off{background:rgba(255,107,90,.24);color:#ffd8d2}.net-pill.off i{background:#ff6b5a}
+
+/* Layout adaptatif : exploite les espaces latéraux vides sur grand écran PC */
+.shell{max-width:960px;margin:0 auto;padding:1rem}
+main{min-width:0}
+.side-rail{display:none}
+@media(min-width:1180px){
+ .shell{max-width:1480px;display:grid;grid-template-columns:1fr minmax(0,960px) 275px;gap:1.25rem;align-items:start;padding:1.25rem 1.5rem}
+ main{grid-column:2}
+ .side-rail{display:block;grid-column:3;position:sticky;top:1.25rem}
+ .mob-pwa-banner{display:none!important}
+}
+
+.view>*+*{margin-top:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;box-shadow:var(--sh)}
+h2{font-size:1rem;margin:0 0 .7rem}h3{margin:0 0 .4rem;font-size:1.05rem}
+p{margin:.3rem 0}.mut{color:var(--mut);font-size:.8rem}
+label{display:block;font-size:.8rem;color:var(--mut);font-weight:600}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--cell);border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 2px var(--gs)}
+label>input,label>select{margin-top:.25rem;font-weight:400;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+.btn{font:600 .9rem system-ui,sans-serif;border:0;border-radius:11px;padding:.7rem 1.1rem;background:var(--g);color:var(--on);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+.btn:active{transform:scale(.98)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.soft{background:var(--gs);color:var(--g)}.btn.danger{background:var(--red);color:#fff}.btn.sm{padding:.45rem .75rem;font-size:.8rem}.btn.full{width:100%}
+.btn .ic{width:1.05rem;height:1.05rem}
+.icon{border:0;background:transparent;color:var(--mut);padding:.45rem;border-radius:9px;cursor:pointer;display:inline-flex}.icon.danger{color:var(--red)}
+.ic{width:1.25rem;height:1.25rem}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row.end{justify-content:flex-end}.row.between{justify-content:space-between}
+.chip{font-size:.72rem;font-weight:600;padding:.2rem .6rem;border-radius:99px;background:var(--cell);color:var(--mut);white-space:nowrap}
+.chip.ok{background:var(--gs);color:var(--g)}.chip.warn{background:rgba(194,59,46,.13);color:var(--red)}
+.banner{background:var(--gs);color:var(--g);border-radius:12px;padding:.7rem 1rem;font-size:.85rem;font-weight:600}
+.link{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0 0 0 .4rem}
+
+/* Panneau latéral PC & Bannière Mobile PWA */
+.pwa-card{border-color:var(--line);position:relative;overflow:hidden}
+.pwa-card-head{display:flex;align-items:center;gap:.65rem;margin-bottom:.65rem}
+.pwa-badge{width:2.35rem;height:2.35rem;border-radius:11px;background:var(--hd);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pwa-badge .ic{width:1.25rem;height:1.25rem;color:#9fe0b8}
+.pwa-list{list-style:none;padding:0;margin:.65rem 0 .85rem;display:flex;flex-direction:column;gap:.4rem;font-size:.78rem;color:var(--mut)}
+.pwa-list li{display:flex;align-items:center;gap:.45rem}
+.pwa-list li::before{content:"✓";color:var(--g);font-weight:800}
+.pwa-actions{display:flex;flex-direction:column;gap:.5rem}
+.mob-pwa-banner{margin-bottom:1rem;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--g);border-radius:14px;padding:.75rem .9rem;box-shadow:var(--sh);display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.mob-pwa-info{min-width:0;flex:1}
+.mob-pwa-info b{display:block;font-size:.86rem;color:var(--ink)}
+.mob-pwa-info span{display:block;font-size:.74rem;color:var(--mut);line-height:1.3}
+.mob-pwa-btns{display:flex;align-items:center;gap:.35rem;flex:none}
+@media(max-width:400px){.mob-pwa-banner{flex-wrap:wrap}.mob-pwa-btns{width:100%;justify-content:flex-end}}
+
+.ps{display:flex;gap:.5rem;align-items:center;margin-bottom:.5rem}.ps input.hcp{width:4.2rem;flex:none}
+.seg{display:flex;background:var(--cell);border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mut);font:600 .85rem system-ui,sans-serif;padding:.55rem;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--g);box-shadow:var(--sh)}
+.pars{display:grid;grid-template-columns:repeat(auto-fill,minmax(3.3rem,1fr));gap:.45rem}
+.pars label{text-align:center;background:var(--cell);border-radius:10px;padding:.3rem}.pars input{text-align:center;padding:.35rem 0;font-weight:700;background:var(--card)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:center;font-size:.85rem}
+th,td{padding:.3rem .15rem;border-bottom:1px solid var(--line)}
+thead th{background:var(--hd);color:#fff;font-size:.72rem;font-weight:600;padding:.5rem .2rem;position:static}
+th.sticky{position:sticky;left:0;z-index:2;text-align:left;padding-left:.6rem;min-width:6.2rem;max-width:8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--card);font-weight:700;border-right:1px solid var(--line)}
+thead th.sticky{background:var(--hd)}
+td.sum{background:var(--cell);font-weight:700;min-width:2.6rem}td.tot{background:var(--gs);color:var(--g);font-weight:800;min-width:2.8rem}
+tfoot th,tfoot td{background:var(--cell);font-weight:700;color:var(--mut)}tfoot th.sticky{background:var(--cell)}
+.sc{width:2.2rem;height:2.2rem;text-align:center;padding:0;border:2px solid transparent;border-radius:8px;background:var(--cell);font:700 .9rem system-ui,sans-serif;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+input.sc{background:var(--cell);display:inline-block;line-height:1}
+.s-eagle{border-radius:50%;border-color:var(--gold);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--gold)}
+.s-birdie{border-radius:50%;border-color:var(--g)}
+.s-bogey{border-radius:3px;border-color:var(--red)}
+.s-dbl{border-radius:3px;border-color:var(--red);box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--red)}
+body.no-notation .sc{border-color:transparent!important;box-shadow:none!important;border-radius:8px!important}
+.hole-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.hole-title{text-align:center}.hole-title b{font-size:1.6rem;display:block;line-height:1.1}.hole-title span{color:var(--mut);font-weight:600}
+.dots{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;margin:.9rem 0}
+.dot{width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);font:600 .75rem system-ui,sans-serif;cursor:pointer}
+.dot.done{background:var(--gs);color:var(--g);border-color:transparent}.dot.on{background:var(--g);color:var(--on);border-color:transparent}
+.hp{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.8rem 0;border-top:1px solid var(--line)}
+.hp .pn{min-width:0;flex:1}.hp .pn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stepper{display:flex;align-items:center;gap:.5rem}.stepper button{width:2.8rem;height:2.8rem;border-radius:50%;border:0;background:var(--gs);color:var(--g);font:700 1.5rem system-ui,sans-serif;cursor:pointer}
+.stepper .big{width:3rem;height:3rem;font-size:1.3rem;border-radius:10px}
+.lab{font-size:.75rem;color:var(--mut);text-align:center;margin-top:.1rem;min-height:1em}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.8rem}
+.rc{display:flex;flex-direction:column;gap:.7rem}
+.best{display:flex;justify-content:space-between;align-items:center;background:var(--cell);border-radius:11px;padding:.6rem .8rem}
+.best b{font-size:1.3rem;color:var(--g)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.6rem}
+.kpi{background:var(--cell);border-radius:11px;padding:.6rem;text-align:center}.kpi b{display:block;font-size:1.3rem;color:var(--g)}.kpi span{font-size:.7rem;color:var(--mut)}
+.bar{display:flex;height:.55rem;border-radius:99px;overflow:hidden;background:var(--cell)}
+.bar i{display:block}.b-e{background:var(--gold)}.b-b{background:var(--g)}.b-p{background:#8aa596}.b-bo{background:#e08a7e}.b-d{background:var(--red)}
+.legend{display:flex;gap:.7rem;flex-wrap:wrap;font-size:.7rem;color:var(--mut);margin-top:.4rem}
+.set{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line)}.set:first-of-type{border-top:0}
+.set small{display:block;color:var(--mut);font-size:.75rem}.set select{width:auto;max-width:48%}
+.sw{position:relative;width:3rem;height:1.7rem;flex:none}.sw input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:2;cursor:pointer}
+.sw span{position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.15s}.sw span:after{content:"";position:absolute;top:3px;left:3px;width:1.2rem;height:1.2rem;background:#fff;border-radius:50%;transition:.15s}
+.sw input:checked+span{background:var(--g)}.sw input:checked+span:after{transform:translateX(1.3rem)}
+.empty{text-align:center;padding:2rem 1rem;color:var(--mut)}
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:20}
+#nav button{flex:1;border:0;background:transparent;color:var(--mut);padding:.55rem 0 .45rem;font:600 .65rem system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:.15rem;cursor:pointer}
+#nav button.on{color:var(--g)}#nav .ic{width:1.35rem;height:1.35rem}
+#modal{position:fixed;inset:0;background:rgba(10,20,14,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:820px;max-height:92vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:700px){#modal{align-items:center;padding:1rem}.sheet{border-radius:18px}}
+.mh{background:var(--hd);color:#fff;padding:.9rem 1rem;display:flex;justify-content:space-between;gap:.6rem;align-items:flex-start}
+.mh input{background:rgba(255,255,255,.1);border-color:transparent;color:#fff;margin-bottom:.4rem;font-weight:700}.mh input[type=date]{color-scheme:dark;width:auto}
+.mb{padding:1rem;overflow:auto;flex:1}.mf{padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+.pad{padding:1.2rem}.pad .row{margin-top:1rem;justify-content:flex-end}
+ol.rank{list-style:none;padding:0;margin:.8rem 0 0}ol.rank li{display:flex;justify-content:space-between;padding:.4rem 0;border-top:1px solid var(--line)}
+textarea{min-height:10rem;font:.75rem ui-monospace,monospace;resize:vertical}
+.toast{position:fixed;left:50%;bottom:calc(5.2rem + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#17261e;color:#fff;padding:.65rem 1rem;border-radius:12px;font-size:.85rem;opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:90vw;display:flex;gap:.8rem;align-items:center}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}.toast.warn{background:#8a3a12}.toast button{background:none;border:0;color:#9fe0b8;font-weight:700;cursor:pointer}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes ping{0%,100%{box-shadow:0 0 0 0 rgba(255,107,90,.7)}50%{box-shadow:0 0 0 6px rgba(255,107,90,0)}}
+.view{animation:fadeIn .2s ease-out}
+#modal{animation:fadeIn .18s ease-out;overscroll-behavior:contain}
+.sheet{animation:sheetUp .24s cubic-bezier(.2,.8,.2,1)}
+.mb{overscroll-behavior:contain}
+.stepper .big{animation:pop .18s ease-out}
+.hole-title b{animation:pop .2s ease-out}
+.pdot{animation:ping 1.6s ease-in-out 3}
+.btn,.seg button,.dot{transition:background .15s,transform .08s}
+html.lock,body.lock{overflow:hidden;overscroll-behavior:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+    .mtr-loading{animation:mtr-pulse .9s ease-in-out infinite!important}
+    @keyframes mtr-pulse{50%{opacity:.45}}
+    .mtr-flash{animation:mtr-flash 1.4s ease-out!important}
+    @keyframes mtr-flash{from{background-color:rgba(255,214,10,.55)}to{background-color:rgba(255,214,10,0)}}
+  </style></head>
+<body class="">
+<header class="top">
+  <div><b>Fairway Score</b><small>Parties, cartes de score et statistiques</small></div>
+  <div class="top-r">
+    <span id="net-status" class="net-pill" title="État hors-ligne PWA"><i></i><span>Prêt hors-ligne</span></span>
+    <button id="pn" class="icon" data-a="patch" aria-label="Notes de version"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span id="pdot" class="pdot"></span></button>
+  </div>
+</header>
+
+<div class="shell">
+  <main>
+    <!-- Bannière Mobile / Tablette -->
+    <div id="mob-pwa-banner" class="mob-pwa-banner" role="region" aria-label="Application hors-ligne"><div class="mob-pwa-info"><b>Mode hors-ligne prêt (Ordinateur)</b><span>Télécharge le HTML autonome ou installe l'app sur ton écran.</span></div><div class="mob-pwa-btns"><button class="btn soft sm" data-a="pwa-install">Installer</button><button class="btn sm" data-a="dl-html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"></path></svg>HTML</button><button class="icon" data-a="dismiss-pwa" aria-label="Fermer la bannière" style="padding:.35rem">✕</button></div></div>
+
+    <section id="v-setup" class="view"><div class="card"><h2>Parcours et date</h2><div class="grid2"><label>Nom du parcours<input type="text" list="dl-c" data-f="rname" maxlength="60" placeholder="Ex : Golf de Mormal" value="Partie amicale"></label><label>Date<input type="date" data-f="rdate" value="2026-12-04"></label></div><datalist id="dl-c"></datalist></div><div class="card"><div class="row between" style="margin-bottom:.7rem"><h2 style="margin:0">Joueurs</h2><button class="btn soft sm" data-a="add-player"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></button></div><div class="ps"><input type="text" list="dl-p" data-f="pname" data-i="0" maxlength="30" placeholder="Nom du joueur" value="Joueur 1"><button class="icon danger" data-a="rm-player" data-i="0" aria-label="Retirer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></div><div class="ps"><input type="text" list="dl-p" data-f="pname" data-i="1" maxlength="30" placeholder="Nom du joueur" value="Joueur 2"><button class="icon danger" data-a="rm-player" data-i="1" aria-label="Retirer"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></div><datalist id="dl-p"></datalist></div><div class="card"><h2>Format</h2><div class="seg"><button data-a="mode" data-m="18" class="on">18 trous</button><button data-a="mode" data-m="9" class="">9 trous</button></div></div><div class="card"><div class="row between" style="margin-bottom:.7rem"><h2 style="margin:0">Par de chaque trou</h2><span class="chip ok">Par <span id="tp">70</span></span></div><div class="pars"><label><span>1</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="0" value="4"></label><label><span>2</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="1" value="4"></label><label><span>3</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="2" value="3"></label><label><span>4</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="3" value="4"></label><label><span>5</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="4" value="5"></label><label><span>6</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="5" value="4"></label><label><span>7</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="6" value="3"></label><label><span>8</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="7" value="4"></label><label><span>9</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="8" value="4"></label><label><span>10</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="9" value="4"></label><label><span>11</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="10" value="3"></label><label><span>12</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="11" value="4"></label><label><span>13</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="12" value="5"></label><label><span>14</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="13" value="4"></label><label><span>15</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="14" value="3"></label><label><span>16</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="15" value="4"></label><label><span>17</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="16" value="4"></label><label><span>18</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="17" value="4"></label></div><div class="row end" style="margin-top:.7rem"><button class="btn ghost sm" data-a="pars-reset">Remettre le par standard</button></div></div><button class="btn full" data-a="start">Lancer la carte de score</button></section>
+    <section id="v-score" class="view hidden"></section>
+    <section id="v-history" class="view hidden"></section>
+    <section id="v-stats" class="view hidden"></section>
+    <section id="v-settings" class="view hidden"></section>
+  </main>
+
+  <!-- Panneau latéral PC (exploite l'espace vide sur grand écran) -->
+  <aside id="pc-pwa-rail" class="side-rail" aria-label="Application hors-ligne et téléchargement"><div class="card pwa-card"><div class="pwa-card-head"><div class="pwa-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 0118-6M22 12a10 10 0 01-18 6"></path><path d="M9 12l2 2 4-4"></path></svg></div><div><h3 style="margin:0;font-size:.95rem">Mode Hors-ligne</h3><span class="mut">PWA · Ordinateur</span></div></div><div class="row between" style="margin-bottom:.4rem"><span class="mut">État du cache</span><span class="chip ok">Offline-first actif</span></div><ul class="pwa-list"><li>Utilisable sans réseau sur le parcours</li><li>Scores sauvegardés localement</li><li>Fichier unique exportable</li></ul><div class="pwa-actions"><button class="btn full sm" data-a="dl-html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"></path></svg>Télécharger le HTML</button><button class="btn soft full sm" data-a="pwa-install"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01M9 9l3 3 3-3M12 6v6"></path></svg>Ajouter au bureau</button></div></div></aside>
+</div>
+
+<nav id="nav"><button data-a="tab" data-t="setup" class="on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V3m0 0h13l-3 4.5 3 4.5H5"></path></svg>Partie</button><button data-a="tab" data-t="score" class=""><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 3v18"></path></svg>Carte</button><button data-a="tab" data-t="history" class=""><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Historique</button><button data-a="tab" data-t="stats" class=""><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V11M12 20V4M18 20v-6"></path></svg>Stats</button><button data-a="tab" data-t="settings" class=""><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg>Réglages</button></nav>
+<div id="toast" class="toast"></div>
+<div id="modal" class="hidden"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= CONSTANTES & UTILITAIRES ================= */
+var APP_VERSION='2.3.0';              // à augmenter à chaque mise à jour (et dans version.json)
+var DEFAULT_UPDATE_URL='https://appgamecreator.github.io/FairwayScore/version.json';
+/* Notes embarquées (affichées même hors-ligne). Les notes de GitHub (version.json → history) les complètent. */
+var PATCHNOTES=[
+ {version:'2.3.0',date:'2026-12-04',notes:['Mode hors-ligne PWA (Offline-first) intégré : cache automatique et installation sur mobile ou ordinateur','Téléchargement direct du fichier HTML autonome pour utilisation sans internet','Interface adaptative : panneau latéral dédié sur grand écran PC et bannière compacte sur mobile']},
+ {version:'2.2.2',date:'2026-11-14',notes:['Mises à jour : la vraie cause d\'un échec est maintenant affichée (pas de connexion, fichier introuvable, fichier illisible…)','Réglages : résultat de la dernière vérification']},
+ {version:'2.2.1',date:'2026-11-14',notes:['Animations douces : fenêtres, changement d\'onglet, saisie trou par trou','Correction : l\'écran derrière une fenêtre (notes de version, détail…) ne défile plus']},
+ {version:'2.2.0',date:'2026-11-14',notes:['Les données peuvent être stockées par l\'application Android : elles survivent aux mises à jour et aux changements d\'adresse','Réglages : le type de stockage est indiqué']},
+ {version:'2.1.0',date:'2026-11-14',notes:['Notes de version : icône calendrier en haut à droite','Vérification des mises à jour via GitHub']},
+ {version:'2.0.0',notes:['Refonte complète : plus rapide et utilisable hors-ligne','Historique : tri, recherche, favoris, rejouer une partie','Statistiques, saisie trou par trou, sauvegarde automatique, réglages']}
+];
+var DEF_PARS=[4,4,3,4,5,4,3,4,4,4,3,4,5,4,3,4,4,4];
+var DEF_SET={theme:'auto',defaultHoles:18,maxScore:15,notation:true,autoNext:true,haptics:true,confirmDelete:true,rememberPlayers:true,scoreView:'table',textSize:'normal',historySort:'dateDesc',useHandicap:false,keepAwake:false,updateUrl:'',autoUpdate:true,lastUpdateCheck:0,lastUpdateMsg:'',seenPatch:''};
+var SORTS={dateDesc:'Plus récentes',dateAsc:'Plus anciennes',scoreBest:'Meilleur score',scoreWorst:'Moins bon score',name:'Nom A → Z',players:'Nombre de joueurs',fav:'Favoris d\'abord'};
+var P={
+ flag:'<path d="M5 22V3m0 0h13l-3 4.5 3 4.5H5"/>',
+ grid:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ bars:'<path d="M6 20V11M12 20V4M18 20v-6"/>',
+ sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ download:'<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>',
+ offline:'<path d="M2 12a10 10 0 0118-6M22 12a10 10 0 01-18 6"/><path d="M9 12l2 2 4-4"/>',
+ install:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01M9 9l3 3 3-3M12 6v6"/>'
+};
+function ic(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>'}
+function $(s,r){return (r||document).querySelector(s)}
+function pad(n){return n<10?'0'+n:''+n}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+function uid(){return 'p_'+Math.random().toString(36).slice(2,10)}
+function num(v){var n=parseInt(v,10);return n>0?n:0}
+function sum(a){return a.reduce(function(x,y){return x+y},0)}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+
+/* Dates : toujours en heure LOCALE (l'ancien code utilisait l'UTC, d'où des décalages d'un jour) */
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function validDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&+s.slice(0,4)>=2000&&!isNaN(Date.parse(s))}
+function fmtDate(s){return validDate(s)?s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4):(s?String(s).split('-').reverse().join('/'):'—')}
+function fmtDiff(n,played){return played===0?'–':(n===0?'E':(n>0?'+'+n:''+n))}
+
+/* ================= DÉTECTION APPAREIL & PWA OFFLINE-FIRST ================= */
+var pwa={
+ device:'desktop',
+ os:'other',
+ standalone:false,
+ swReady:false,
+ deferredPrompt:null,
+ bannerDismissed:false
+};
+
+function detectEnvironment(){
+ var ua=navigator.userAgent||'';
+ var touch=navigator.maxTouchPoints||0;
+ var isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&touch>1);
+ var isAndroid=/Android/i.test(ua);
+ var isMobileUA=/Mobi|Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+ var isTabletUA=/iPad|Tablet/i.test(ua)||(isAndroid&&!/Mobile/i.test(ua))||(navigator.platform==='MacIntel'&&touch>1);
+
+ pwa.os=isIOS?'ios':isAndroid?'android':/Win/i.test(ua)?'windows':/Mac/i.test(ua)?'mac':'linux';
+ if(isMobileUA&&!isTabletUA)pwa.device='mobile';
+ else if(isTabletUA||(touch>1&&window.innerWidth<1180))pwa.device='tablet';
+ else pwa.device=window.innerWidth<768?'mobile':window.innerWidth<1180?'tablet':'desktop';
+
+ pwa.standalone=!!(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true||window.AndroidStore);
+}
+
+function initOfflinePWA(){
+ /* 1. Icône SVG intégrée (Data URI) pour le Manifest et Apple Touch Icon */
+ var svgIcon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#17402c"/><circle cx="256" cy="360" r="36" fill="#fff"/><path d="M180 365V110l185 65-185 65" fill="#4cb97c" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ var iconUri='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgIcon);
+ var iconEl=$('#pwa-icon');if(iconEl)iconEl.href=iconUri;
+
+ /* 2. Manifeste PWA dynamique (Data URI) */
+ var startUrl=/^https?:$/.test(location.protocol)?location.href.split('#')[0]:'./';
+ var manifestObj={
+  name:'Fairway Score',
+  short_name:'Fairway',
+  description:'Cartes de score de golf et statistiques hors-ligne',
+  start_url:startUrl,
+  display:'standalone',
+  background_color:'#f2f5f1',
+  theme_color:'#17402c',
+  orientation:'any',
+  icons:[{src:iconUri,sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]
+ };
+ var manEl=$('#pwa-manifest');
+ if(manEl)manEl.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(manifestObj));
+
+ /* 3. Service Worker Offline-First embarqué (actif sur HTTP/HTTPS/Localhost) */
+ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  var swCode=[
+   "var CACHE='fairway-score-v"+APP_VERSION+"';",
+   "self.addEventListener('install',function(e){",
+   " e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(['./',self.location.origin+self.location.pathname]).catch(function(){})}));",
+   " self.skipWaiting();",
+   "});",
+   "self.addEventListener('activate',function(e){",
+   " e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE}).map(function(k){return caches.delete(k)}))}));",
+   " self.clients.claim();",
+   "});",
+   "self.addEventListener('fetch',function(e){",
+   " if(e.request.method!=='GET')return;",
+   " e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(function(cached){",
+   "  var net=fetch(e.request).then(function(res){",
+   "   if(res&&res.status===200&&res.type==='basic'){var cp=res.clone();caches.open(CACHE).then(function(c){c.put(e.request,cp)})}",
+   "   return res;",
+   "  }).catch(function(){return cached});",
+   "  return cached||net;",
+   " }));",
+   "});"
+  ].join('\n');
+  try{
+   var swBlob=new Blob([swCode],{type:'application/javascript'});
+   var swUrl=URL.createObjectURL(swBlob);
+   navigator.serviceWorker.register(swUrl).then(function(){
+    pwa.swReady=true;renderPwaUI();updateNetPill();
+   }).catch(function(){
+    /* Fallback si le navigateur restreint les Blob SW : le fichier local reste 100% autonome */
+    pwa.swReady=false;renderPwaUI();
+   });
+  }catch(e){}
+ }else if(location.protocol==='file:'){
+  pwa.swReady=true;
+ }
+
+ /* 4. Écoute de l'invite d'installation native PWA */
+ window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();
+  pwa.deferredPrompt=e;
+  renderPwaUI();
+ });
+ window.addEventListener('appinstalled',function(){
+  pwa.deferredPrompt=null;
+  pwa.standalone=true;
+  renderPwaUI();
+  toast('Fairway Score est installée en mode hors-ligne !');
+ });
+}
+
+function updateNetPill(){
+ var el=$('#net-status');if(!el)return;
+ var on=navigator.onLine!==false;
+ el.className='net-pill'+(on?'':' off');
+ el.innerHTML='<i></i><span>'+(on?(pwa.swReady?'Prêt hors-ligne':'En ligne'):'Hors-ligne')+'</span>';
+}
+
+function downloadOfflineHtml(){
+ /* Génère une copie propre du document HTML actuel sans états modaux temporaires */
+ var cloneDoc=document.documentElement.cloneNode(true);
+ cloneDoc.classList.remove('lock');
+ var b=cloneDoc.querySelector('body');if(b)b.classList.remove('lock');
+ var mod=cloneDoc.querySelector('#modal');if(mod){mod.className='hidden';mod.innerHTML=''}
+ var tst=cloneDoc.querySelector('#toast');if(tst){tst.className='toast';tst.innerHTML=''}
+ var htmlStr='<!DOCTYPE html>\n'+cloneDoc.outerHTML;
+ var blob=new Blob([htmlStr],{type:'text/html;charset=utf-8'});
+ var url=URL.createObjectURL(blob);
+ var a=document.createElement('a');
+ a.href=url;
+ a.download='Fairway-Score-v'+APP_VERSION+'.html';
+ document.body.appendChild(a);
+ a.click();
+ document.body.removeChild(a);
+ setTimeout(function(){URL.revokeObjectURL(url)},2000);
+ tap();
+ toast('Fichier HTML hors-ligne téléchargé !');
+}
+
+function triggerPwaInstall(){
+ if(pwa.deferredPrompt){
+  pwa.deferredPrompt.prompt();
+  pwa.deferredPrompt.userChoice.then(function(choice){
+   if(choice&&choice.outcome==='accepted')pwa.deferredPrompt=null;
+   renderPwaUI();
+  }).catch(function(){});
+  return;
+ }
+ /* Instructions adaptées selon l'OS détecté (notamment iOS Safari ou fichier local) */
+ var steps='';
+ if(pwa.os==='ios'){
+  steps='<ol style="padding-left:1.2rem;margin:.6rem 0;line-height:1.5"><li>Appuie sur le bouton <b>Partager</b> (carré avec flèche vers le haut) dans Safari.</li><li>Fais défiler et choisis <b>Sur l\'écran d\'accueil</b>.</li><li>Valide avec <b>Ajouter</b> : l\'app fonctionnera 100 % hors-ligne.</li></ol>';
+ }else if(location.protocol==='file:'){
+  steps='<p class="mut">Tu utilises déjà le fichier local autonome : ajoute-le simplement à tes favoris ou sur ton écran d\'accueil via le menu de ton navigateur (<b>⋮ → Ajouter à l\'écran d\'accueil</b>) pour y accéder sans connexion.</p>';
+ }else{
+  steps='<p class="mut">Ouvre le menu de ton navigateur (<b>⋮</b> ou <b>⋯</b>) puis sélectionne <b>Installer l\'application</b> ou <b>Ajouter à l\'écran d\'accueil</b>.</p>';
+ }
+ openModal('<div class="pad"><h3>Installer en mode hors-ligne</h3>'+steps+'<div class="row"><button class="btn" data-a="close">Compris</button></div></div>');
+}
+
+function renderPwaUI(){
+ detectEnvironment();
+ var devLabel=pwa.device==='mobile'?'Mobile':pwa.device==='tablet'?'Tablette':'Ordinateur';
+ var statusChip=pwa.standalone
+  ?'<span class="chip ok">App installée</span>'
+  :(pwa.swReady?'<span class="chip ok">Offline-first actif</span>':'<span class="chip">Autonome</span>');
+
+ /* 1. Panneau latéral PC (utilisant le design system exact) */
+ var rail=$('#pc-pwa-rail');
+ if(rail){
+  rail.innerHTML='<div class="card pwa-card">'
+   +'<div class="pwa-card-head"><div class="pwa-badge">'+ic('offline')+'</div><div><h3 style="margin:0;font-size:.95rem">Mode Hors-ligne</h3><span class="mut">PWA · '+devLabel+'</span></div></div>'
+   +'<div class="row between" style="margin-bottom:.4rem"><span class="mut">État du cache</span>'+statusChip+'</div>'
+   +'<ul class="pwa-list">'
+   +'<li>Utilisable sans réseau sur le parcours</li>'
+   +'<li>Scores sauvegardés localement</li>'
+   +'<li>Fichier unique exportable</li>'
+   +'</ul>'
+   +'<div class="pwa-actions">'
+   +'<button class="btn full sm" data-a="dl-html">'+ic('download')+'Télécharger le HTML</button>'
+   +(!pwa.standalone?'<button class="btn soft full sm" data-a="pwa-install">'+ic('install')+(pwa.deferredPrompt?'Installer l\'application':'Ajouter au bureau')+'</button>':'')
+   +'</div></div>';
+ }
+
+ /* 2. Bannière Mobile / Tablette */
+ var mob=$('#mob-pwa-banner');
+ if(mob){
+  if(pwa.bannerDismissed){mob.classList.add('hidden');return}
+  mob.classList.remove('hidden');
+  mob.innerHTML='<div class="mob-pwa-info">'
+   +'<b>Mode hors-ligne prêt ('+devLabel+')</b>'
+   +'<span>Télécharge le HTML autonome ou installe l\'app sur ton écran.</span>'
+   +'</div>'
+   +'<div class="mob-pwa-btns">'
+   +(!pwa.standalone?'<button class="btn soft sm" data-a="pwa-install">Installer</button>':'')
+   +'<button class="btn sm" data-a="dl-html">'+ic('download')+'HTML</button>'
+   +'<button class="icon" data-a="dismiss-pwa" aria-label="Fermer la bannière" style="padding:.35rem">✕</button>'
+   +'</div>';
+ }
+}
+
+/* ================= STOCKAGE ================= */
+/* Stockage : pont Android (AndroidStore) si présent, sinon localStorage (Chrome, ancien APK) */
+var NS=(window.AndroidStore&&typeof window.AndroidStore.get==='function')?window.AndroidStore:null;
+var LS={
+ get:function(k,d){try{var v=NS?NS.get(k):localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set:function(k,v){try{var t=JSON.stringify(v);if(NS)return !!NS.set(k,t);localStorage.setItem(k,t);return true}catch(e){return false}},
+ del:function(k){try{if(NS)NS.remove(k);else localStorage.removeItem(k)}catch(e){}}
+};
+/* Migration unique : copie le localStorage existant vers le stockage Android (sans écraser) */
+(function(){
+ if(!NS)return;
+ ['golf_history','golf_settings','golf_draft','golf_players','golf_patch'].forEach(function(k){
+  try{var o=localStorage.getItem(k);if(o!=null&&NS.get(k)==null)NS.set(k,o)}catch(e){}
+ });
+})();
+var settings=Object.assign({},DEF_SET,LS.get('golf_settings',{}));
+function saveSettings(){LS.set('golf_settings',settings)}
+
+var H=null,statsCache=null,dirtyHist=false;
+function normRound(r){
+ if(!r||typeof r!=='object'||!r.id)return null;
+ r.id=String(r.id);
+ r.name=String(r.name||'Partie sans nom');
+ r.players=(Array.isArray(r.players)?r.players:[]).filter(Boolean).map(function(p,i){return {id:String(p.id||('p'+i)),name:String(p.name||'Joueur'),hcp:+p.hcp>0?Math.round(+p.hcp):0}});
+ var n=Array.isArray(r.pars)&&r.pars.length===9?9:18,pars=[];
+ for(var i=0;i<n;i++){var v=r.pars?parseInt(r.pars[i],10):NaN;pars.push(v>=3&&v<=6?v:DEF_PARS[i])}
+ r.pars=pars;
+ if(!r.scores||typeof r.scores!=='object')r.scores={};
+ r.fav=!!r.fav;
+ if(!validDate(r.date)){
+  /* Réparation : l'identifiant contient l'horodatage de création */
+  var m=/^round_(\d+)$/.exec(r.id);
+  if(m){var d=new Date(+m[1]),s=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());if(validDate(s)){r.date=s;dirtyHist=true}}
+ }
+ return r;
+}
+function hist(){
+ if(H)return H;
+ var raw=LS.get('golf_history',[]);if(!Array.isArray(raw))raw=[];
+ H=[];raw.forEach(function(r){var n=normRound(r);if(n)H.push(n)});
+ if(H.length!==raw.length||dirtyHist){dirtyHist=false;LS.set('golf_history',H)}
+ return H;
+}
+function commit(){statsCache=null;if(!LS.set('golf_history',H))toast('Enregistrement impossible : stockage plein ou indisponible.','warn')}
+function findRound(id){return hist().find(function(r){return r.id===id})}
+
+/* ================= CALCULS ================= */
+function calc(r,pid){
+ var sc=r.scores[pid]||{},o={out:0,inn:0,total:0,played:0,parPlayed:0,eagle:0,birdie:0,par:0,bogey:0,dbl:0};
+ for(var h=1;h<=r.pars.length;h++){
+  var s=num(sc[h]);if(!s)continue;
+  var p=r.pars[h-1],rel=s-p;
+  o.played++;o.parPlayed+=p;o.total+=s;if(h<=9)o.out+=s;else o.inn+=s;
+  if(rel<=-2)o.eagle++;else if(rel===-1)o.birdie++;else if(rel===0)o.par++;else if(rel===1)o.bogey++;else o.dbl++;
+ }
+ o.diff=o.total-o.parPlayed;o.complete=o.played===r.pars.length;
+ var pl=r.players.find(function(x){return x.id===pid});o.hcp=pl&&pl.hcp?pl.hcp:0;
+ o.net=o.complete?o.total-o.hcp:null;
+ return o;
+}
+function cls(s,par){var d=s-par;return d<=-2?'s-eagle':d===-1?'s-birdie':d===1?'s-bogey':d>=2?'s-dbl':''}
+function relLabel(s,par){
+ if(s===1&&par>=3)return 'Trou en un !';
+ var d=s-par;return d<=-3?'Albatros':d===-2?'Eagle':d===-1?'Birdie':d===0?'Par':d===1?'Bogey':d===2?'Double bogey':'+'+d;
+}
+function ranking(r){
+ return r.players.map(function(p){return {p:p,c:calc(r,p.id)}}).filter(function(x){return x.c.played>0}).sort(function(a,b){
+  return (b.c.complete-a.c.complete)||(a.c.diff-b.c.diff)||(b.c.played-a.c.played);
+ });
+}
+function summary(r){
+ var l=[r.name+' — '+fmtDate(r.date),'Par '+sum(r.pars)+' ('+r.pars.length+' trous)'];
+ ranking(r).forEach(function(x,i){l.push((i+1)+'. '+x.p.name+' : '+x.c.total+' ('+fmtDiff(x.c.diff,x.c.played)+')')});
+ return l.join('\n');
+}
+
+/* ================= ÉTAT ================= */
+var round=null;                       // partie en cours
+var ui={tab:'setup',view:settings.scoreView,hole:1,unsaved:false,q:'',filter:'all',sort:settings.historySort,detail:null,lastDeleted:null};
+var setup=freshSetup();
+var confirmCb=null,draftT=null,searchT=null,toastT=null,wl=null;
+
+function freshSetup(){
+ var names=settings.rememberPlayers?LS.get('golf_players',[]):[];
+ if(!Array.isArray(names)||!names.length)names=['Joueur 1','Joueur 2'];
+ return {name:'Partie amicale',date:todayStr(),
+  players:names.slice(0,8).map(function(n){return {id:uid(),name:String(n),hcp:0}}),
+  mode:settings.defaultHoles===9?9:18,pars:DEF_PARS.slice(),editing:null};
+}
+function scheduleDraft(){
+ clearTimeout(draftT);
+ draftT=setTimeout(function(){if(round)LS.set('golf_draft',{round:round,unsaved:ui.unsaved})},250);
+}
+function tap(){if(settings.haptics&&navigator.vibrate){try{navigator.vibrate(8)}catch(e){}}}
+function toast(msg,type,act,lab){
+ var el=$('#toast');
+ el.className='toast show '+(type||'');
+ el.innerHTML='<span>'+esc(msg)+'</span>'+(act?'<button data-a="'+act+'">'+esc(lab)+'</button>':'');
+ clearTimeout(toastT);toastT=setTimeout(function(){el.className='toast'},act?6000:2800);
+}
+function wake(on){
+ try{
+  if(on&&settings.keepAwake&&navigator.wakeLock&&!wl){navigator.wakeLock.request('screen').then(function(l){wl=l;l.addEventListener('release',function(){wl=null})}).catch(function(){})}
+  else if(!on&&wl){wl.release();wl=null}
+ }catch(e){}
+}
+
+/* ================= NAVIGATION ================= */
+var TABS=[['setup','Partie','flag'],['score','Carte','grid'],['history','Historique','clock'],['stats','Stats','bars'],['settings','Réglages','sliders']];
+function renderNav(){
+ $('#nav').innerHTML=TABS.map(function(t){return '<button data-a="tab" data-t="'+t[0]+'" class="'+(ui.tab===t[0]?'on':'')+'">'+ic(t[2])+t[1]+'</button>'}).join('');
+}
+function switchTab(t){
+ ui.tab=t;
+ TABS.forEach(function(x){$('#v-'+x[0]).classList.toggle('hidden',x[0]!==t)});
+ renderNav();
+ if(t==='setup')renderSetup();
+ else if(t==='score')renderScore();
+ else if(t==='history')renderHistory();
+ else if(t==='stats')renderStats();
+ else renderSettings();
+ wake(t==='score'&&!!round);
+ window.scrollTo(0,0);
+}
+
+/* ================= PARTIE : CONFIGURATION ================= */
+function renderSetup(){
+ var seen={},courses=[],pn={};
+ hist().slice().sort(byDate(-1)).forEach(function(r){if(!seen[r.name]){seen[r.name]=1;courses.push(r.name)}r.players.forEach(function(p){if(!/^joueur/i.test(p.name))pn[p.name]=1})});
+ var h='';
+ if(setup.editing)h+='<div class="banner">Modification de la partie en cours<button class="link" data-a="setup-new">Nouvelle partie à la place</button></div>';
+ h+='<div class="card"><h2>Parcours et date</h2><div class="grid2">'
+  +'<label>Nom du parcours<input type="text" list="dl-c" data-f="rname" maxlength="60" placeholder="Ex : Golf de Mormal" value="'+esc(setup.name)+'"></label>'
+  +'<label>Date<input type="date" data-f="rdate" value="'+esc(setup.date)+'"></label></div>'
+  +'<datalist id="dl-c">'+courses.slice(0,30).map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist></div>';
+ h+='<div class="card"><div class="row between" style="margin-bottom:.7rem"><h2 style="margin:0">Joueurs</h2><button class="btn soft sm" data-a="add-player">'+ic('plus')+'</button></div>'
+  +setup.players.map(function(p,i){
+   return '<div class="ps"><input type="text" list="dl-p" data-f="pname" data-i="'+i+'" maxlength="30" placeholder="Nom du joueur" value="'+esc(p.name)+'">'
+   +(settings.useHandicap?'<input class="hcp" type="number" inputmode="numeric" min="0" max="54" data-f="phcp" data-i="'+i+'" placeholder="Hcp" value="'+(p.hcp||'')+'">':'')
+   +(setup.players.length>1?'<button class="icon danger" data-a="rm-player" data-i="'+i+'" aria-label="Retirer">'+ic('trash')+'</button>':'')+'</div>';
+  }).join('')
+  +'<datalist id="dl-p">'+Object.keys(pn).slice(0,40).map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist></div>';
+ h+='<div class="card"><h2>Format</h2><div class="seg"><button data-a="mode" data-m="18" class="'+(setup.mode===18?'on':'')+'">18 trous</button><button data-a="mode" data-m="9" class="'+(setup.mode===9?'on':'')+'">9 trous</button></div></div>';
+ h+='<div class="card"><div class="row between" style="margin-bottom:.7rem"><h2 style="margin:0">Par de chaque trou</h2><span class="chip ok">Par <span id="tp">'+sum(setup.pars.slice(0,setup.mode))+'</span></span></div>'
+  +'<div class="pars">'+setup.pars.slice(0,setup.mode).map(function(p,i){return '<label><span>'+(i+1)+'</span><input type="number" inputmode="numeric" min="3" max="6" data-f="par" data-i="'+i+'" value="'+p+'"></label>'}).join('')+'</div>'
+  +'<div class="row end" style="margin-top:.7rem"><button class="btn ghost sm" data-a="pars-reset">Remettre le par standard</button></div></div>';
+ h+='<button class="btn full" data-a="start">'+(setup.editing?'Mettre à jour la partie':'Lancer la carte de score')+'</button>';
+ $('#v-setup').innerHTML=h;
+}
+function rememberPlayers(names){if(settings.rememberPlayers)LS.set('golf_players',names)}
+function startRound(){
+ var name=setup.name.trim();
+ if(!name){toast('Donne un nom à la partie ou au parcours.','warn');return}
+ var date=validDate(setup.date)?setup.date:todayStr();
+ if(setup.date&&!validDate(setup.date))toast('Date invalide : date du jour utilisée.','warn');
+ var players=setup.players.map(function(p,i){return {id:p.id,name:p.name.trim()||('Joueur '+(i+1)),hcp:p.hcp>0?p.hcp:0}});
+ var n=setup.mode,pars=setup.pars.slice(0,n),old=null,fav=false,id='round_'+Date.now();
+ if(setup.editing&&round&&round.id===setup.editing){id=round.id;old=round.scores;fav=round.fav}
+ var scores={};
+ players.forEach(function(p){scores[p.id]={};for(var h=1;h<=n;h++)scores[p.id][h]=(old&&old[p.id]&&num(old[p.id][h]))||''});
+ round={id:id,name:name,date:date,players:players,pars:pars,scores:scores,fav:fav};
+ ui.unsaved=true;ui.hole=1;
+ rememberPlayers(players.map(function(p){return p.name}));
+ setup.editing=null;scheduleDraft();switchTab('score');
+}
+
+/* ================= CARTE DE SCORE ================= */
+function tableHtml(r,edit){
+ var n=r.pars.length,hc=settings.useHandicap&&r.players.some(function(p){return p.hcp>0});
+ var h='<table><thead><tr><th class="sticky">Joueur</th>',i;
+ for(i=1;i<=Math.min(9,n);i++)h+='<th>'+i+'</th>';
+ if(n===18){h+='<th>ALLER</th>';for(i=10;i<=18;i++)h+='<th>'+i+'</th>';h+='<th>RETOUR</th>'}
+ h+='<th>TOTAL</th><th>+/-</th>'+(hc?'<th>NET</th>':'')+'</tr></thead><tbody>';
+ r.players.forEach(function(p){
+  var c=calc(r,p.id),pid=esc(p.id);
+  function cell(k){
+   var s=num(r.scores[p.id]&&r.scores[p.id][k]),cl=s?cls(s,r.pars[k-1]):'';
+   return '<td>'+(edit?'<input class="sc '+cl+'" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="'+(s||'')+'" data-f="score" data-p="'+pid+'" data-h="'+k+'" aria-label="Trou '+k+'">':'<span class="sc '+cl+'">'+(s||'–')+'</span>')+'</td>';
+  }
+  h+='<tr><th class="sticky" title="'+esc(p.name)+'">'+esc(p.name)+'</th>';
+  for(i=1;i<=Math.min(9,n);i++)h+=cell(i);
+  if(n===18){h+='<td class="sum" data-k="out" data-p="'+pid+'">'+c.out+'</td>';for(i=10;i<=18;i++)h+=cell(i);h+='<td class="sum" data-k="in" data-p="'+pid+'">'+c.inn+'</td>'}
+  h+='<td class="tot" data-k="tot" data-p="'+pid+'">'+c.total+'</td><td class="tot" data-k="diff" data-p="'+pid+'">'+fmtDiff(c.diff,c.played)+'</td>'+(hc?'<td class="tot" data-k="net" data-p="'+pid+'">'+(c.net==null?'–':c.net)+'</td>':'')+'</tr>';
+ });
+ h+='</tbody><tfoot><tr><th class="sticky">PAR</th>';
+ for(i=1;i<=Math.min(9,n);i++)h+='<td>'+r.pars[i-1]+'</td>';
+ if(n===18){h+='<td>'+sum(r.pars.slice(0,9))+'</td>';for(i=10;i<=18;i++)h+='<td>'+r.pars[i-1]+'</td>';h+='<td>'+sum(r.pars.slice(9))+'</td>'}
+ h+='<td>'+sum(r.pars)+'</td><td></td>'+(hc?'<td></td>':'')+'</tr></tfoot></table>';
+ return h;
+}
+function renderScore(){
+ var el=$('#v-score');
+ if(!round){el.innerHTML='<div class="card empty"><h3>Aucune partie en cours</h3><p>Configure une partie pour commencer à saisir les scores.</p><button class="btn" data-a="tab" data-t="setup" style="margin-top:.8rem">Nouvelle partie</button></div>';return}
+ el.innerHTML='<div class="card"><div class="row between"><div><h3 style="margin:0">'+esc(round.name)+'</h3><span class="mut">'+fmtDate(round.date)+' · '+round.pars.length+' trous · Par '+sum(round.pars)+'</span></div><span id="chip"></span></div>'
+  +'<div class="row" style="margin-top:.8rem"><button class="btn ghost sm" data-a="cfg">Modifier la config</button><button class="btn sm" data-a="save" style="margin-left:auto">Enregistrer la partie</button></div></div>'
+  +'<div class="seg"><button data-a="view" data-v="table" class="'+(ui.view==='table'?'on':'')+'">Tableau</button><button data-a="view" data-v="hole" class="'+(ui.view==='hole'?'on':'')+'">Trou par trou</button></div>'
+  +'<div id="sc-body" class="card" style="padding:'+(ui.view==='table'?'.4rem':'1rem')+'"></div>';
+ renderScoreBody();updateChip();
+}
+function renderScoreBody(){
+ var b=$('#sc-body');if(!b||!round)return;
+ if(ui.view==='table'){b.innerHTML='<div class="scroll">'+tableHtml(round,true)+'</div>';return}
+ var n=round.pars.length;ui.hole=Math.min(Math.max(1,ui.hole),n);
+ var hl=ui.hole,par=round.pars[hl-1],h='<div class="hole-head"><button class="btn soft" data-a="hole-prev" aria-label="Trou précédent">‹</button><div class="hole-title"><b>Trou '+hl+'</b><span>Par '+par+'</span></div>'
+  +(hl<n?'<button class="btn soft" data-a="hole-next" aria-label="Trou suivant">›</button>':'<button class="btn" data-a="save">Terminer</button>')+'</div><div class="dots">';
+ for(var i=1;i<=n;i++){
+  var done=round.players.every(function(p){return num(round.scores[p.id]&&round.scores[p.id][i])});
+  h+='<button class="dot'+(i===hl?' on':done?' done':'')+'" data-a="hole-go" data-h="'+i+'">'+i+'</button>';
+ }
+ h+='</div>';
+ round.players.forEach(function(p){
+  var s=num(round.scores[p.id]&&round.scores[p.id][hl]),c=calc(round,p.id);
+  h+='<div class="hp"><div class="pn"><b>'+esc(p.name)+'</b><span class="mut">Total '+c.total+' · '+fmtDiff(c.diff,c.played)+'</span></div>'
+   +'<div><div class="stepper"><button data-a="step" data-d="-1" data-p="'+esc(p.id)+'" aria-label="Moins">−</button><span class="sc big '+(s?cls(s,par):'')+'">'+(s||'–')+'</span><button data-a="step" data-d="1" data-p="'+esc(p.id)+'" aria-label="Plus">+</button></div><div class="lab">'+(s?relLabel(s,par):'')+'</div></div></div>';
+ });
+ h+='<button class="btn soft full" data-a="hole-par" style="margin-top:.8rem">Par pour tous les joueurs</button>';
+ b.innerHTML=h;
+}
+function updateChip(){var c=$('#chip');if(c)c.innerHTML=ui.unsaved?'<span class="chip warn">Non enregistrée</span>':'<span class="chip ok">Enregistrée</span>'}
+function setScore(pid,h,v){
+ if(!round.scores[pid])round.scores[pid]={};
+ round.scores[pid][h]=v;ui.unsaved=true;updateChip();scheduleDraft();
+}
+function updateTotals(pid){
+ var c=calc(round,pid),set=function(k,v){var e=$('[data-k="'+k+'"][data-p="'+pid+'"]');if(e)e.textContent=v};
+ set('out',c.out);set('in',c.inn);set('tot',c.total);set('diff',fmtDiff(c.diff,c.played));set('net',c.net==null?'–':c.net);
+}
+function onScoreInput(t,final){
+ var pid=t.dataset.p,h=+t.dataset.h,raw=t.value.replace(/\D/g,''),n=parseInt(raw,10);
+ var v=n>0?Math.min(settings.maxScore,n):'';
+ setScore(pid,h,v);
+ t.className='sc '+(v?cls(v,round.pars[h-1]):'');
+ updateTotals(pid);
+ if(final){t.value=v}
+ else if(settings.autoNext&&v!==''&&(raw.length>=2||n>=2)){
+  var all=[].slice.call(t.closest('tr').querySelectorAll('input.sc')),nx=all[all.indexOf(t)+1];
+  if(nx)nx.focus();else t.blur();
+ }
+}
+function saveRound(){
+ if(!round)return;
+ var copy=clone(round),i=hist().findIndex(function(r){return r.id===copy.id});
+ if(i>=0)H[i]=copy;else H.push(copy);
+ commit();ui.unsaved=false;updateChip();LS.set('golf_draft',{round:round,unsaved:false});tap();
+ toast('Partie enregistrée dans l\'historique.');
+}
+
+/* ================= HISTORIQUE ================= */
+function byDate(dir){return function(a,b){return dir*((a.date||'').localeCompare(b.date||'')||a.id.localeCompare(b.id))}}
+function bestOf(r){var k=ranking(r)[0];return k||null}
+function sortedHistory(){
+ var q=norm(ui.q.trim()),f=ui.filter;
+ var list=hist().filter(function(r){
+  if(f==='18'&&r.pars.length!==18)return false;
+  if(f==='9'&&r.pars.length!==9)return false;
+  if(f==='fav'&&!r.fav)return false;
+  if(!q)return true;
+  return norm(r.name).indexOf(q)>=0||r.players.some(function(p){return norm(p.name).indexOf(q)>=0});
+ });
+ var s=ui.sort,sc=function(r){var b=bestOf(r);return b?b.c.diff:9999};
+ list.sort(s==='dateAsc'?byDate(1):s==='scoreBest'?function(a,b){return sc(a)-sc(b)}:s==='scoreWorst'?function(a,b){return (sc(b)===9999?-1:sc(b))-(sc(a)===9999?-1:sc(a))}:
+  s==='name'?function(a,b){return a.name.localeCompare(b.name)}:s==='players'?function(a,b){return b.players.length-a.players.length||byDate(-1)(a,b)}:
+  s==='fav'?function(a,b){return (b.fav-a.fav)||byDate(-1)(a,b)}:byDate(-1));
+ return list;
+}
+function renderHistory(){
+ var opts=Object.keys(SORTS).map(function(k){return '<option value="'+k+'"'+(ui.sort===k?' selected':'')+'>'+SORTS[k]+'</option>'}).join('');
+ var chips=[['all','Toutes'],['18','18 trous'],['9','9 trous'],['fav','★ Favoris']].map(function(c){return '<button class="btn sm '+(ui.filter===c[0]?'':'ghost')+'" data-a="hf" data-f2="'+c[0]+'">'+c[1]+'</button>'}).join('');
+ $('#v-history').innerHTML='<div class="card"><div class="row between"><h2 style="margin:0">Historique</h2><span class="chip ok" id="hcount"></span></div>'
+  +'<div class="grid2" style="margin-top:.8rem"><input type="search" data-f="q" placeholder="Rechercher un parcours ou un joueur" value="'+esc(ui.q)+'"><select data-f="sort" aria-label="Trier">'+opts+'</select></div>'
+  +'<div class="row" style="margin-top:.7rem">'+chips+'</div></div><div id="hlist" class="list"></div>';
+ renderHistoryList();
+}
+function renderHistoryList(){
+ var all=hist(),list=sortedHistory(),el=$('#hlist');if(!el)return;
+ $('#hcount').textContent=(list.length===all.length?all.length:list.length+' / '+all.length)+' partie(s)';
+ if(!list.length){el.innerHTML='<div class="card empty" style="grid-column:1/-1"><h3>'+(all.length?'Aucun résultat':'Aucune partie enregistrée')+'</h3><p>'+(all.length?'Essaie un autre mot-clé ou un autre filtre.':'Lance une partie et enregistre-la pour la retrouver ici.')+'</p></div>';return}
+ el.innerHTML=list.map(function(r){
+  var b=bestOf(r),bad=!validDate(r.date);
+  return '<div class="card rc"><div><div class="row between" style="align-items:flex-start"><h3 style="margin:0">'+esc(r.name)+'</h3><span class="chip'+(bad?' warn':'')+'">'+(bad?'⚠ ':'')+fmtDate(r.date)+'</span></div>'
+   +'<p class="mut">'+r.players.length+' joueur(s) · '+r.pars.length+' trous · Par '+sum(r.pars)+'</p></div>'
+   +(b?'<div class="best"><div><span class="mut">Meilleur score</span><div><b style="font-size:1rem;color:var(--ink)">'+esc(b.p.name)+'</b></div></div><div style="text-align:right"><b>'+b.c.total+'</b><div class="mut">'+fmtDiff(b.c.diff,b.c.played)+(b.c.complete?'':' · '+b.c.played+'/'+r.pars.length+' trous')+'</div></div></div>':'<div class="best mut">Aucun score saisi</div>')
+   +'<div class="row between"><button class="btn soft sm" data-a="open" data-id="'+esc(r.id)+'">Voir la carte</button><span><button class="icon" data-a="fav" data-id="'+esc(r.id)+'" aria-label="Favori" style="font-size:1.3rem;color:'+(r.fav?'var(--gold)':'var(--mut)')+'">'+(r.fav?'★':'☆')+'</button><button class="icon danger" data-a="del" data-id="'+esc(r.id)+'" aria-label="Supprimer">'+ic('trash')+'</button></span></div></div>';
+ }).join('');
+}
+function openModal(html){document.documentElement.classList.add('lock');document.body.classList.add('lock');var m=$('#modal');m.innerHTML='<div class="sheet" role="dialog">'+html+'</div>';m.classList.remove('hidden')}
+function closeModal(){document.documentElement.classList.remove('lock');document.body.classList.remove('lock');$('#modal').classList.add('hidden');$('#modal').innerHTML='';ui.detail=null;confirmCb=null}
+function openDetail(id){
+ var r=findRound(id);
+ if(!r){toast('Partie introuvable.','warn');return}
+ ui.detail=id;
+ var rk=ranking(r);
+ openModal('<div class="mh"><div style="flex:1;min-width:0"><input type="text" data-f="d-name" maxlength="60" value="'+esc(r.name)+'" aria-label="Nom"><input type="date" data-f="d-date" value="'+esc(validDate(r.date)?r.date:'')+'" aria-label="Date">'+(validDate(r.date)?'':'<div style="font-size:.75rem;color:#ffb4a8">Date invalide : choisis la bonne date.</div>')+'</div><button class="icon" data-a="close" style="color:#fff;font-size:1.3rem" aria-label="Fermer">✕</button></div>'
+  +'<div class="mb"><div class="scroll">'+tableHtml(r,false)+'</div>'
+  +(rk.length?'<ol class="rank">'+rk.map(function(x,i){return '<li><span><b>'+(i+1)+'.</b> '+esc(x.p.name)+'</span><span><b>'+x.c.total+'</b> <span class="mut">('+fmtDiff(x.c.diff,x.c.played)+') · '+x.c.birdie+'🐦 '+x.c.par+' par '+x.c.bogey+' bogey</span></span></li>'}).join('')+'</ol>':'')+'</div>'
+  +'<div class="mf"><button class="btn danger sm" data-a="del" data-id="'+esc(r.id)+'" style="margin-right:auto">Supprimer</button><button class="btn ghost sm" data-a="d-share">Partager</button><button class="btn soft sm" data-a="d-replay">Rejouer</button><button class="btn soft sm" data-a="d-edit">Modifier les scores</button></div>');
+}
+function deleteRound(id,skipConfirm){
+ var r=findRound(id);if(!r)return;
+ var go=function(){
+  H=hist().filter(function(x){return x.id!==id});commit();ui.lastDeleted=r;
+  if(round&&round.id===id){ui.unsaved=true;scheduleDraft()}
+  closeModal();if(ui.tab==='history')renderHistoryList();if(ui.tab==='stats')renderStats();
+  toast('Partie supprimée.','', 'undo','Annuler');
+ };
+ if(settings.confirmDelete&&!skipConfirm){confirmCb=go;openModal('<div class="pad"><h3>Supprimer cette partie ?</h3><p class="mut">« '+esc(r.name)+' » du '+fmtDate(r.date)+' sera retirée de l\'historique.</p><div class="row"><button class="btn ghost" data-a="close">Annuler</button><button class="btn danger" data-a="confirm-ok">Supprimer</button></div></div>')}
+ else go();
+}
+
+/* ================= STATISTIQUES ================= */
+function computeStats(){
+ if(statsCache)return statsCache;
+ var map={},g={rounds:hist().length,holes:0,rec:null};
+ hist().forEach(function(r){
+  r.players.forEach(function(p){
+   var c=calc(r,p.id);if(!c.played)return;
+   g.holes+=c.played;
+   if(c.complete&&r.pars.length===18&&(!g.rec||c.total<g.rec.total))g.rec={total:c.total,name:p.name,date:r.date};
+   var key=norm(p.name.trim());if(/^joueur( \d+| sans nom)?$/.test(key))return;
+   var s=map[key]||(map[key]={name:p.name,rounds:0,holes:0,eagle:0,birdie:0,par:0,bogey:0,dbl:0,best:null,diffs:[]});
+   s.rounds++;s.holes+=c.played;s.eagle+=c.eagle;s.birdie+=c.birdie;s.par+=c.par;s.bogey+=c.bogey;s.dbl+=c.dbl;
+   if(c.complete){s.diffs.push(c.diff);if(!s.best||c.diff<s.best.diff)s.best={total:c.total,diff:c.diff,n:r.pars.length}}
+  });
+ });
+ g.players=Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){return b.rounds-a.rounds||b.holes-a.holes});
+ return (statsCache=g);
+}
+function renderStats(){
+ var g=computeStats(),h='';
+ if(!g.rounds){$('#v-stats').innerHTML='<div class="card empty"><h3>Pas encore de statistiques</h3><p>Enregistre une partie pour voir tes moyennes et tes records.</p></div>';return}
+ h+='<div class="card"><h2>Vue d\'ensemble</h2><div class="stats"><div class="kpi"><b>'+g.rounds+'</b><span>Parties</span></div><div class="kpi"><b>'+g.holes+'</b><span>Trous joués</span></div><div class="kpi"><b>'+(g.rec?g.rec.total:'–')+'</b><span>Record 18 trous'+(g.rec?' ('+esc(g.rec.name)+')':'')+'</span></div></div></div>';
+ g.players.forEach(function(s){
+  var tot=s.eagle+s.birdie+s.par+s.bogey+s.dbl||1,w=function(v){return (v/tot*100).toFixed(1)+'%'};
+  var avg=s.diffs.length?(sum(s.diffs)/s.diffs.length):null;
+  h+='<div class="card"><h3>'+esc(s.name)+'</h3><div class="stats" style="margin:.6rem 0 .9rem"><div class="kpi"><b>'+s.rounds+'</b><span>Parties</span></div>'
+   +'<div class="kpi"><b>'+(s.best?s.best.total:'–')+'</b><span>Meilleure carte'+(s.best?' ('+fmtDiff(s.best.diff,1)+', '+s.best.n+' tr.)':'')+'</span></div>'
+   +'<div class="kpi"><b>'+(avg==null?'–':(avg>0?'+':'')+avg.toFixed(1))+'</b><span>Moy. vs par (cartes complètes)</span></div></div>'
+   +'<div class="bar"><i class="b-e" style="width:'+w(s.eagle)+'"></i><i class="b-b" style="width:'+w(s.birdie)+'"></i><i class="b-p" style="width:'+w(s.par)+'"></i><i class="b-bo" style="width:'+w(s.bogey)+'"></i><i class="b-d" style="width:'+w(s.dbl)+'"></i></div>'
+   +'<div class="legend"><span>Eagle+ '+s.eagle+'</span><span>Birdie '+s.birdie+'</span><span>Par '+s.par+'</span><span>Bogey '+s.bogey+'</span><span>Double+ '+s.dbl+'</span></div></div>';
+ });
+ if(!g.players.length)h+='<div class="card empty"><p>Donne de vrais prénoms aux joueurs pour obtenir des statistiques individuelles.</p></div>';
+ $('#v-stats').innerHTML=h;
+}
+
+/* ================= RÉGLAGES ================= */
+function sel(k,opts,label,desc){
+ return '<div class="set"><div>'+label+(desc?'<small>'+desc+'</small>':'')+'</div><select data-f="set" data-k="'+k+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(String(settings[k])===String(o[0])?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>';
+}
+function tog(k,label,desc){
+ return '<div class="set"><div>'+label+(desc?'<small>'+desc+'</small>':'')+'</div><label class="sw"><input type="checkbox" data-f="set" data-k="'+k+'"'+(settings[k]?' checked':'')+'><span></span></label></div>';
+}
+function renderSettings(){
+ var size=Math.round(JSON.stringify(hist()).length/102.4)/10;
+ $('#v-settings').innerHTML='<div class="card"><h2>Affichage</h2>'
+  +sel('theme',[['auto','Automatique'],['light','Clair'],['dark','Sombre']],'Thème')
+  +sel('textSize',[['normal','Normal'],['large','Grand']],'Taille du texte')
+  +tog('notation','Notation scorecard','Birdie cerclé, bogey encadré, comme sur une vraie carte')
+  +'</div><div class="card"><h2>Saisie</h2>'
+  +sel('defaultHoles',[[18,'18 trous'],[9,'9 trous']],'Format par défaut')
+  +sel('scoreView',[['table','Tableau'],['hole','Trou par trou']],'Vue de la carte par défaut')
+  +sel('maxScore',[[10,'10'],[12,'12'],[15,'15'],[20,'20']],'Score maximum par trou')
+  +tog('autoNext','Case suivante automatique','Passe au trou suivant après un score')
+  +tog('useHandicap','Handicap et score net','Ajoute un champ Hcp et une colonne NET')
+  +tog('rememberPlayers','Retenir les joueurs','Pré-remplit la liste à la prochaine partie')
+  +tog('keepAwake','Garder l\'écran allumé','Sur la carte de score, si l\'appareil le permet')
+  +tog('haptics','Vibration légère','À chaque score et enregistrement')
+  +'</div><div class="card"><h2>Historique</h2>'
+  +sel('historySort',Object.keys(SORTS).map(function(k){return [k,SORTS[k]]}),'Tri par défaut')
+  +tog('confirmDelete','Confirmer avant de supprimer','Sinon, un bouton Annuler apparaît après la suppression')
+  +'</div><div class="card"><h2>Application hors-ligne (PWA)</h2>'
+  +'<p class="mut">Télécharge une copie autonome de l\'application (<b>.html</b>) pour l\'ouvrir sans connexion internet sur n\'importe quel appareil, ou installe-la sur ton écran d\'accueil.</p>'
+  +'<div class="row" style="margin-top:.7rem">'
+  +'<button class="btn sm" data-a="dl-html">'+ic('download')+'Télécharger le HTML hors-ligne</button>'
+  +(!pwa.standalone?'<button class="btn soft sm" data-a="pwa-install">'+ic('install')+'Installer l\'app</button>':'<span class="chip ok">App installée</span>')
+  +'</div></div><div class="card"><h2>Mises à jour</h2><p class="mut">Version installée : <b>'+APP_VERSION+'</b>'+'</p><p class="mut">'+esc(settings.lastUpdateMsg||'Aucune vérification effectuée.')+'</p>'+'<label style="margin-top:.6rem">Adresse du version.json<input type="url" data-f="set" data-k="updateUrl" placeholder="'+esc(DEFAULT_UPDATE_URL)+'" value="'+esc(settings.updateUrl)+'"></label>'+tog('autoUpdate','Vérifier au démarrage','Au plus une fois toutes les 12 h, si internet est disponible')+'<div class="row" style="margin-top:.7rem"><button class="btn soft sm" data-a="check-update">Rechercher une mise à jour</button></div>'+'</div><div class="card"><h2>Données</h2><p class="mut">'+hist().length+' partie(s) · environ '+size+' Ko · '+(NS?'stockage de l\'application':'stockage du navigateur')+'.</p>'
+  +'<div class="row" style="margin-top:.7rem"><button class="btn soft sm" data-a="export">Exporter (copier)</button><button class="btn soft sm" data-a="import">Importer</button><button class="btn danger sm" data-a="wipe">Tout effacer</button></div></div>';
+}
+function applySettings(){
+ var d=document.documentElement;
+ if(settings.theme==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',settings.theme);
+ d.classList.toggle('large',settings.textSize==='large');
+ document.body.classList.toggle('no-notation',!settings.notation);
+}
+
+/* ================= EXPORT / IMPORT / PARTAGE ================= */
+function copyText(txt,cb){
+ function fb(){var ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);cb(ok)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){cb(true)},fb);else fb();
+}
+function openData(mode,text){
+ var imp=mode==='import';
+ openModal('<div class="pad"><h3>'+(imp?'Importer des parties':mode==='export'?'Exporter les parties':'Résumé')+'</h3><p class="mut">'+(imp?'Colle ici une sauvegarde exportée. Les parties déjà présentes sont conservées.':'Copie ce texte pour le conserver ou l\'envoyer.')+'</p><textarea id="dtxt" '+(imp?'':'readonly')+'>'+esc(text||'')+'</textarea><div class="row"><button class="btn ghost" data-a="close">Fermer</button>'+(imp?'<button class="btn" data-a="do-import">Importer</button>':'<button class="btn" data-a="copy-data">Copier</button>')+'</div></div>');
+}
+function doImport(){
+ var raw=($('#dtxt').value||'').trim(),data;
+ try{data=JSON.parse(raw)}catch(e){toast('Texte invalide : colle une sauvegarde complète.','warn');return}
+ if(data&&!Array.isArray(data)&&Array.isArray(data.history))data=data.history;
+ if(!Array.isArray(data)){toast('Aucune partie trouvée dans ce texte.','warn');return}
+ var ids={};hist().forEach(function(r){ids[r.id]=1});var added=0;
+ data.forEach(function(r){var n=normRound(r);if(n&&!ids[n.id]){H.push(n);ids[n.id]=1;added++}});
+ if(added)commit();closeModal();toast(added+' partie(s) importée(s).');if(ui.tab==='settings')renderSettings();
+}
+function shareRound(r){
+ var t=summary(r);
+ if(navigator.share){navigator.share({title:r.name,text:t}).catch(function(){});return}
+ copyText(t,function(ok){if(ok)toast('Résumé copié.');else openData('text',t)});
+}
+
+/* ================= MISES À JOUR ================= */
+var pendingUpdate=null;
+function updUrl(){return (settings.updateUrl||DEFAULT_UPDATE_URL||'').trim()}
+function verNum(v){return String(v||'0').split('.').map(function(x){return parseInt(x,10)||0})}
+function isNewer(a,b){var x=verNum(a),y=verNum(b);for(var i=0;i<3;i++){if((x[i]||0)>(y[i]||0))return true;if((x[i]||0)<(y[i]||0))return false}return false}
+function nowStr(){try{return new Date().toLocaleString('fr-FR')}catch(e){return ''}}
+function whyFail(e,timedOut){
+ if(timedOut)return 'Délai dépassé : GitHub ne répond pas.';
+ if(e&&e.kind==='http')return e.status===404?'Fichier version.json introuvable (404) : vérifie l\'adresse et le déploiement GitHub.':'Le serveur a répondu avec l\'erreur '+e.status+'.';
+ if(e&&e.kind==='json')return 'version.json est illisible (erreur de syntaxe).';
+ if(e&&e.kind==='noversion')return 'version.json ne contient pas de numéro de version.';
+ if(e&&e.kind==='app')return 'Erreur dans l\'app : '+e.msg;
+ return 'Pas de connexion, ou accès à internet bloqué pour l\'app.';
+}
+function checkUpdate(manual){
+ var url=updUrl();
+ if(!url){if(manual)toast('Renseigne d\'abord l\'adresse du version.json.','warn');return}
+ if(manual)toast('Recherche en cours…');
+ var ctl=window.AbortController?new AbortController():null,timedOut=false,to=setTimeout(function(){timedOut=true;if(ctl)ctl.abort()},8000);
+ function refresh(){if(ui.tab==='settings'){try{renderSettings()}catch(e){}}}
+ fetch(url+(url.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
+ .then(function(r){if(!r.ok)throw {kind:'http',status:r.status};return r.text()})
+ .then(function(t){
+  clearTimeout(to);
+  var d;try{d=JSON.parse(t)}catch(e){throw {kind:'json'}}
+  if(!d||!d.version)throw {kind:'noversion'};
+  try{
+   settings.lastUpdateCheck=Date.now();settings.lastUpdateMsg='Dernière vérification réussie : version '+d.version+' en ligne ('+nowStr()+').';saveSettings();
+   if(Array.isArray(d.history)){LS.set('golf_patch',d.history);updateBadge()}
+   if(isNewer(d.version,APP_VERSION))showUpdate(d);
+   else if(manual)toast('Tu as déjà la dernière version ('+APP_VERSION+').');
+  }catch(e){throw {kind:'app',msg:String(e&&e.message||e)}}
+  refresh();
+ })
+ .catch(function(e){
+  clearTimeout(to);
+  var msg=whyFail(e,timedOut);
+  settings.lastUpdateMsg='Échec de la vérification ('+nowStr()+') : '+msg;saveSettings();
+  if(manual)toast(msg,'warn');
+  refresh();
+ });
+}
+function patchList(){
+ var seen={},out=[];
+ [LS.get('golf_patch',[]),PATCHNOTES].forEach(function(a){(Array.isArray(a)?a:[]).forEach(function(e){if(e&&e.version&&!seen[e.version]){seen[e.version]=1;out.push(e)}})});
+ out.sort(function(a,b){return isNewer(a.version,b.version)?-1:isNewer(b.version,a.version)?1:0});
+ return out;
+}
+function updateBadge(){var l=patchList(),d=$('#pdot');if(d)d.classList.toggle('hidden',!l.length||l[0].version===settings.seenPatch)}
+function showPatch(){
+ var l=patchList();
+ settings.seenPatch=l.length?l[0].version:'';saveSettings();updateBadge();
+ openModal('<div class="mh"><div><b style="font-size:1.1rem">Notes de version</b><div style="font-size:.75rem;opacity:.75">Version installée : '+APP_VERSION+'</div></div><button class="icon" data-a="close" style="color:#fff;font-size:1.3rem" aria-label="Fermer">✕</button></div><div class="mb">'
+  +l.map(function(e){
+   var n=Array.isArray(e.notes)?e.notes:(e.notes?[e.notes]:[]),cur=e.version===APP_VERSION,nw=isNewer(e.version,APP_VERSION);
+   var tag=cur?'Installée':nw?'Disponible':(validDate(e.date)?fmtDate(e.date):'');
+   return '<div style="margin-bottom:1.1rem"><div class="row between"><h3 style="margin:0">Version '+esc(e.version)+'</h3>'+(tag?'<span class="chip'+(cur?' ok':nw?' warn':'')+'">'+tag+'</span>':'')+'</div>'
+    +((cur||nw)&&validDate(e.date)?'<div class="mut">'+fmtDate(e.date)+'</div>':'')
+    +'<ul style="margin:.4rem 0 0;padding-left:1.2rem">'+n.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+  }).join('')+'</div>');
+}
+function showUpdate(d){
+ pendingUpdate=d;
+ var online=/^https?:$/.test(location.protocol);
+ openModal('<div class="pad"><h3>Version '+esc(d.version)+' disponible</h3><p class="mut">Version installée : '+APP_VERSION+'</p>'
+  +(d.notes?'<p style="white-space:pre-wrap">'+esc(d.notes)+'</p>':'')
+  +(online?'':'<p class="mut">Cette copie est locale à l\'APK et ne peut pas se remplacer elle-même.'+(d.url?' Dernière version : '+esc(d.url):'')+'</p>')
+  +'<div class="row"><button class="btn ghost" data-a="close">Plus tard</button>'+(online?'<button class="btn" data-a="apply-update">Mettre à jour</button>':'')+'</div></div>');
+}
+function applyUpdate(){
+ if(!pendingUpdate)return;
+ if(round)LS.set('golf_draft',{round:round,unsaved:ui.unsaved});
+ location.replace(location.pathname+'?v='+encodeURIComponent(pendingUpdate.version));
+}
+
+/* ================= ACTIONS (délégation d'événements) ================= */
+var A={
+ tab:function(t){switchTab(t.dataset.t)},
+ close:function(){closeModal()},
+ 'dl-html':downloadOfflineHtml,
+ 'pwa-install':triggerPwaInstall,
+ 'dismiss-pwa':function(){pwa.bannerDismissed=true;renderPwaUI()},
+ 'add-player':function(){if(setup.players.length>=8){toast('8 joueurs maximum.','warn');return}setup.players.push({id:uid(),name:'Joueur '+(setup.players.length+1),hcp:0});renderSetup()},
+ 'rm-player':function(t){if(setup.players.length>1){setup.players.splice(+t.dataset.i,1);renderSetup()}},
+ mode:function(t){setup.mode=+t.dataset.m;renderSetup()},
+ 'pars-reset':function(){setup.pars=DEF_PARS.slice();renderSetup()},
+ start:startRound,
+ 'setup-new':function(){setup=freshSetup();renderSetup()},
+ cfg:function(){setup={name:round.name,date:round.date,players:clone(round.players),mode:round.pars.length,pars:round.pars.concat(DEF_PARS.slice(round.pars.length)),editing:round.id};switchTab('setup')},
+ save:saveRound,
+ view:function(t){ui.view=t.dataset.v;renderScore()},
+ 'hole-prev':function(){ui.hole--;renderScoreBody()},
+ 'hole-next':function(){ui.hole++;renderScoreBody()},
+ 'hole-go':function(t){ui.hole=+t.dataset.h;renderScoreBody()},
+ step:function(t){
+  var pid=t.dataset.p,par=round.pars[ui.hole-1],cur=num(round.scores[pid]&&round.scores[pid][ui.hole]);
+  var v=cur?cur+ +t.dataset.d:par;
+  setScore(pid,ui.hole,Math.min(settings.maxScore,Math.max(1,v)));tap();renderScoreBody();
+ },
+ 'hole-par':function(){
+  var par=round.pars[ui.hole-1];
+  round.players.forEach(function(p){if(!num(round.scores[p.id]&&round.scores[p.id][ui.hole]))setScore(p.id,ui.hole,par)});
+  tap();renderScoreBody();
+ },
+ hf:function(t){ui.filter=t.dataset.f2;renderHistory()},
+ open:function(t){openDetail(t.dataset.id)},
+ fav:function(t){var r=findRound(t.dataset.id);if(r){r.fav=!r.fav;commit();renderHistoryList()}},
+ del:function(t){deleteRound(t.dataset.id)},
+ 'confirm-ok':function(){var f=confirmCb;confirmCb=null;if(f)f()},
+ undo:function(){
+  if(!ui.lastDeleted)return;
+  hist().push(ui.lastDeleted);ui.lastDeleted=null;commit();
+  $('#toast').className='toast';if(ui.tab==='history')renderHistoryList();if(ui.tab==='stats')renderStats();
+ },
+ 'd-edit':function(){
+  var r=findRound(ui.detail);if(!r)return;
+  round=clone(r);ui.unsaved=false;ui.hole=1;scheduleDraft();closeModal();switchTab('score');
+ },
+ 'd-replay':function(){
+  var r=findRound(ui.detail);if(!r)return;
+  setup={name:r.name,date:todayStr(),players:r.players.map(function(p){return {id:uid(),name:p.name,hcp:p.hcp}}),mode:r.pars.length,pars:r.pars.concat(DEF_PARS.slice(r.pars.length)),editing:null};
+  closeModal();switchTab('setup');
+ },
+ 'd-share':function(){var r=findRound(ui.detail);if(r)shareRound(r)},
+ export:function(){openData('export',JSON.stringify(hist()))},
+ import:function(){openData('import','')},
+ 'do-import':doImport,
+ 'copy-data':function(){var t=$('#dtxt');copyText(t.value,function(ok){if(ok)toast('Copié.');else{t.focus();t.select();toast('Sélectionne le texte et copie-le manuellement.','warn')}})},
+ patch:showPatch,
+ 'check-update':function(){checkUpdate(true)},
+ 'apply-update':applyUpdate,
+ wipe:function(){
+  confirmCb=function(){H=[];commit();LS.del('golf_draft');LS.del('golf_players');round=null;setup=freshSetup();closeModal();renderSettings();toast('Toutes les données ont été effacées.')};
+  openModal('<div class="pad"><h3>Tout effacer ?</h3><p class="mut">Les parties, la partie en cours et les joueurs mémorisés seront supprimés de cet appareil. Cette action est définitive.</p><div class="row"><button class="btn ghost" data-a="close">Annuler</button><button class="btn danger" data-a="confirm-ok">Tout effacer</button></div></div>');
+ }
+};
+document.addEventListener('click',function(e){
+ if(e.target.id==='modal'){closeModal();return}
+ var t=e.target.closest('[data-a]');if(!t)return;
+ var f=A[t.dataset.a];if(f)f(t,e);
+});
+document.addEventListener('focusin',function(e){var t=e.target;if(t.classList&&t.classList.contains('sc')&&t.tagName==='INPUT')setTimeout(function(){try{t.select()}catch(x){}},0)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#modal').classList.contains('hidden'))closeModal()});
+
+document.addEventListener('input',function(e){
+ var t=e.target,f=t.dataset&&t.dataset.f;if(!f)return;
+ if(f==='rname')setup.name=t.value;
+ else if(f==='rdate')setup.date=t.value;
+ else if(f==='pname')setup.players[+t.dataset.i].name=t.value;
+ else if(f==='phcp')setup.players[+t.dataset.i].hcp=Math.max(0,Math.min(54,parseInt(t.value,10)||0));
+ else if(f==='par'){var v=parseInt(t.value,10);if(v>=3&&v<=6){setup.pars[+t.dataset.i]=v;$('#tp').textContent=sum(setup.pars.slice(0,setup.mode))}}
+ else if(f==='score')onScoreInput(t,false);
+ else if(f==='q'){ui.q=t.value;clearTimeout(searchT);searchT=setTimeout(renderHistoryList,120)}
+});
+document.addEventListener('change',function(e){
+ var t=e.target,f=t.dataset&&t.dataset.f;if(!f)return;
+ if(f==='rname'&&!setup.editing){
+  var m=hist().slice().sort(byDate(-1)).find(function(r){return r.name===t.value.trim()});
+  if(m){setup.pars=m.pars.concat(DEF_PARS.slice(m.pars.length));setup.mode=m.pars.length;renderSetup();toast('Par et format de ce parcours repris.')}
+ }
+ else if(f==='par'){var v=Math.max(3,Math.min(6,parseInt(t.value,10)||4));t.value=v;setup.pars[+t.dataset.i]=v;$('#tp').textContent=sum(setup.pars.slice(0,setup.mode))}
+ else if(f==='score')onScoreInput(t,true);
+ else if(f==='sort'){ui.sort=t.value;renderHistoryList()}
+ else if(f==='d-name'){var r=findRound(ui.detail);if(r&&t.value.trim()){r.name=t.value.trim();commit();if(ui.tab==='history')renderHistoryList()}}
+ else if(f==='d-date'){var r2=findRound(ui.detail);if(r2&&validDate(t.value)){r2.date=t.value;commit();if(ui.tab==='history')renderHistoryList()}else if(r2)toast('Date invalide.','warn')}
+ else if(f==='set'){
+  var k=t.dataset.k,v2=t.type==='checkbox'?t.checked:t.value;if(typeof v2==='string')v2=v2.trim();
+  if(['defaultHoles','maxScore'].indexOf(k)>=0)v2=+v2;
+  settings[k]=v2;saveSettings();applySettings();
+  if(k==='historySort')ui.sort=v2;
+  if(k==='scoreView')ui.view=v2;
+  if(k==='useHandicap'||k==='defaultHoles'){setup.mode=settings.defaultHoles===9?9:18}
+  if(k==='keepAwake')wake(ui.tab==='score'&&!!round);
+ }
+});
+
+/* Empêche l'écran derrière une fenêtre de défiler (hors contenu défilant de la fenêtre) */
+$('#modal').addEventListener('touchmove',function(e){if(!e.target.closest('.mb,textarea'))e.preventDefault()},{passive:false});
+window.addEventListener('online',updateNetPill);
+window.addEventListener('offline',updateNetPill);
+window.addEventListener('resize',renderPwaUI);
+
+/* ================= DÉMARRAGE ================= */
+function init(){
+ applySettings();
+ initOfflinePWA();
+ renderPwaUI();
+ updateNetPill();
+ $('#pn').innerHTML=ic('calendar')+'<span id="pdot" class="pdot hidden"></span>';updateBadge();
+ var y=new Date().getFullYear();
+ if(y<2024)setTimeout(function(){toast('L\'horloge de l\'appareil indique '+y+' : vérifie la date du téléphone.','warn')},700);
+ var d=LS.get('golf_draft',null);
+ if(d&&d.round){var rr=normRound(d.round);if(rr){round=rr;ui.unsaved=!!d.unsaved}}
+ switchTab(round?'score':'setup');
+ if(round)setTimeout(function(){toast('Partie en cours reprise.')},300);
+ if(settings.autoUpdate&&updUrl()&&navigator.onLine!==false&&Date.now()-(settings.lastUpdateCheck||0)>43200000)setTimeout(function(){checkUpdate(false)},2500);
+}
+/* Compatibilité avec l'ancienne version (au cas où l'APK appelle ces fonctions) */
+window.switchTab=switchTab;window.saveCurrentRound=saveRound;window.closeDetailModal=closeModal;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+</body></html>
